@@ -67,14 +67,22 @@ Data shape: `src/app/event.model.ts` defines the `Event` interface; local illust
 
 ## Screenshots
 
-Capture 2–4 screenshots and place them in `docs/screenshots/`, then embed them below:
+Without filter
 
-1. `docs/screenshots/01-event-catalog.png` — initial `/events` catalog on desktop.
-2. `docs/screenshots/02-filtered-favorites.png` — category or favorites filter with the favorites counter.
-3. `docs/screenshots/03-event-details.png` — `/events/1` details page.
-4. `docs/screenshots/04-about-lazy-load.png` — `/about` with the Network tab showing the lazy chunk.
+![Event catalog without filter](screenshots/00-events-all.png)
 
-![Event catalog](docs/screenshots/01-event-catalog.png)
-![Filtered favorites](docs/screenshots/02-filtered-favorites.png)
-![Event details](docs/screenshots/03-event-details.png)
-![About page and lazy chunk](docs/screenshots/04-about-lazy-load.png)
+Filter by category: Workshop
+
+![Event catalog filtered by Workshop](screenshots/01-events-catalog.png)
+
+Filter by id after selection
+
+![Event details by id](screenshots/02-event-details.png)
+
+About page
+
+![About page](screenshots/03-about.png)
+
+Responsive UI
+
+![Responsive UI](screenshots/04-responsive-ui.png)
