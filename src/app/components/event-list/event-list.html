@@ -1,0 +1,54 @@
+<section class="container catalog">
+  <div class="intro">
+    <p class="eyebrow">Student Association</p>
+    <h1>Event Catalog</h1>
+    <p class="lead">
+      Browse workshops, talks, meetups, competitions and sports. Save the ones you want to attend.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter by category">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="filter-button"
+          [class.active]="selectedCategory() === category"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="favorites-filter"
+      [class.active]="favoritesOnly()"
+      [attr.aria-pressed]="favoritesOnly()"
+      (click)="toggleFavoritesOnly()"
+    >
+      Favorites
+      <span class="counter">{{ favoritesCount() }}</span>
+    </button>
+  </div>
+
+  @if (filteredEvents().length > 0) {
+    <p class="result-count">
+      Showing {{ filteredEvents().length }} of {{ events().length }} events
+    </p>
+  }
+
+  <div class="event-grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="favorites().includes(event.id)"
+        (toggleFavorite)="toggleFavorite(event)"
+      />
+    } @empty {
+      <p class="empty-state">No events available</p>
+    }
+  </div>
+</section>

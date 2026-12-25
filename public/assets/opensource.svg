@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="From Idea to Open Source">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <circle cx="320" cy="180" r="95" fill="#ffffff" opacity="0.14"/>
+  <circle cx="320" cy="180" r="52" fill="#ffffff"/>
+  <circle cx="320" cy="180" r="20" fill="#5b21b6"/>
+  <path d="M320 65 V115 M320 245 V295 M205 180 H255 M385 180 H435" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+</svg>

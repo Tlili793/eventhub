@@ -1,0 +1,44 @@
+<section class="container details">
+  <a class="back-link" routerLink="/events">← Back to catalog</a>
+
+  @if (event(); as selected) {
+    <article class="details-card">
+      <div class="details-image">
+        <img [src]="selected.imageUrl" [alt]="selected.title" />
+      </div>
+
+      <div class="details-body">
+        <span class="category">{{ selected.category | uppercase }}</span>
+        <h1>{{ selected.title }}</h1>
+        <p class="description">{{ selected.description }}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Date</dt>
+            <dd>{{ selected.date | date: 'fullDate' }}</dd>
+          </div>
+          <div>
+            <dt>Place</dt>
+            <dd>{{ selected.place }}</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd [class.free]="selected.price === 0">
+              @if (selected.price === 0) {
+                Free
+              } @else {
+                {{ selected.price | currency: 'EUR' }}
+              }
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  } @else {
+    <div class="missing">
+      <h1>Event not found</h1>
+      <p>No event exists with the id "{{ id() }}". It may have been removed.</p>
+      <a class="cta" routerLink="/events">Browse all events</a>
+    </div>
+  }
+</section>
