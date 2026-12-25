@@ -28,6 +28,31 @@ npm run build   # production build (includes TypeScript and template checking)
 npm test        # unit tests
 ```
 
+## Docker
+
+The `docker-compose.yml` file builds the production image and maps host port **8080** to container port **80** (`8080:80`), where nginx serves the compiled app.
+
+Run with Docker Compose (recommended):
+
+```bash
+docker compose up --build -d
+```
+
+Open `http://localhost:8080/`. Stop the container with:
+
+```bash
+docker compose down
+```
+
+Or build and run the image directly:
+
+```bash
+docker build -t eventhub .
+docker run --rm -p 8080:80 eventhub
+```
+
+The nginx configuration falls back to `index.html` so Angular routes such as `/events/1` and `/about` work on direct load and refresh.
+
 ## Component structure
 
 All components are standalone and located in `src/app/components/`.
